@@ -151,8 +151,10 @@ function CardLabel({ children, right }: { children: React.ReactNode; right?: Rea
 
 function SaveButton({ kind, title, detail }: { kind: string; title: string; detail: string }) {
   const addDiscovery = useSystemStore((state) => state.addDiscovery)
-  const [saved, setSaved] = useState(false)
-  return <button className={`save-button ${saved ? 'saved' : ''}`} onClick={() => { addDiscovery(kind, title, detail); setSaved(true) }}><BookmarkPlus size={15} />{saved ? 'FILED' : 'SAVE DISCOVERY'}{saved && <Check size={14} />}</button>
+  const [savedKey, setSavedKey] = useState<string | null>(null)
+  const currentKey = JSON.stringify([kind, title, detail])
+  const saved = savedKey === currentKey
+  return <button className={`save-button ${saved ? 'saved' : ''}`} onClick={() => { addDiscovery(kind, title, detail); setSavedKey(currentKey) }}><BookmarkPlus size={15} />{saved ? 'FILED' : 'SAVE DISCOVERY'}{saved && <Check size={14} />}</button>
 }
 
 function Home() {
