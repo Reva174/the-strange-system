@@ -26,4 +26,8 @@ The experience uses React, TypeScript, Vite, Tailwind CSS, Framer Motion, Zustan
 
 ## Deployment
 
-The project is configured for Vercel. `vercel.json` sends direct requests for nested paths to the Vite entry point so client-side routes continue to work after refresh. Connect the repository in Vercel and use the defaults: build command `npm run build`, output directory `dist`.
+Live site: <https://the-strange-system.vercel.app>
+
+Source: <https://github.com/Reva174/the-strange-system>
+
+The project is configured for Vercel. `vercel.json` sends direct requests for nested paths to the Vite entry point so client-side routes continue to work after refresh. The build command is `npm run build` and the output directory is `dist`.
